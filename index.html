@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JB Panel</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #0d1b2a, #1b263b);
+      color: white;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 30px;
+      position: relative;
+      /* hapus overflow: hidden agar bisa scroll */
+    }
+
+    /* Efek kilat background */
+    .flash {
+      position: fixed; /* fixed biar ikut layar pas scroll */
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(255, 255, 255, 0.8);
+      opacity: 0;
+      animation: lightning 6s infinite;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .flash:nth-child(1) { animation-delay: 2s; }
+    .flash:nth-child(2) { animation-delay: 4.5s; }
+    .flash:nth-child(3) { animation-delay: 7s; }
+
+    @keyframes lightning {
+      0%, 90%, 100% { opacity: 0; }
+      92% { opacity: 1; }
+      94% { opacity: 0; }
+      96% { opacity: 1; }
+      98% { opacity: 0; }
+    }
+
+    .panel {
+      position: relative;
+      background-color: #0f1e33;
+      padding: 45px;
+      border-radius: 28px;
+      width: 100%;
+      max-width: 520px;
+      text-align: center;
+      box-shadow: 0 0 35px rgba(0, 0, 0, 0.8);
+      animation: fadeIn 1s ease-in-out;
+      z-index: 10;
+      margin: auto; /* biar tetap di tengah kiri-kanan */
+    }
+
+    .panel::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      border-radius: 28px;
+      border: 3px solid white;
+      box-shadow: 0 0 20px white, 0 0 40px white, 0 0 60px white;
+      opacity: 0.5;
+      animation: borderBlink 2s infinite alternate ease-in-out;
+      pointer-events: none;
+    }
+
+    @keyframes borderBlink {
+      from { opacity: 0.2; }
+      to   { opacity: 1; }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .profile-img {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      border: 3px solid #fff;
+      object-fit: cover;
+      margin-bottom: 20px;
+      box-shadow: 0 0 20px #ffffff, 0 0 40px #ffffff;
+      transition: transform 0.3s ease;
+      animation: pulse 2.5s infinite alternate;
+    }
+
+    .profile-img:hover {
+      transform: scale(1.1);
+    }
+
+    @keyframes pulse {
+      from { box-shadow: 0 0 15px #ffffff, 0 0 30px #ffffff; }
+      to   { box-shadow: 0 0 25px #ffffff, 0 0 50px #ffffff; }
+    }
+
+    h1, p.description, .menu-button {
+      color: #fff;
+      text-shadow: 0 0 8px #ffffff, 0 0 20px #ffffff, 0 0 35px #ffffff;
+      animation: glowText 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes glowText {
+      from { text-shadow: 0 0 8px #ffffff, 0 0 20px #ffffff; }
+      to   { text-shadow: 0 0 15px #ffffff, 0 0 40px #ffffff; }
+    }
+
+    h1 {
+      font-size: 30px;
+      margin-bottom: 12px;
+    }
+
+    p.description {
+      font-size: 16px;
+      margin-bottom: 35px;
+      text-align: justify; /* biar rapi */
+    }
+
+    .menu-button {
+      display: block;
+      width: 100%;
+      padding: 16px;
+      margin: 14px 0;
+      background-color: #0a2647;
+      border: 2px solid #ffffff;
+      border-radius: 16px;
+      font-weight: bold;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 15px #ffffff80;
+      animation: buttonPulse 2s infinite ease-in-out;
+    }
+
+    .menu-button:hover {
+      background-color: #112d4e;
+      color: white;
+      box-shadow: 0 0 30px #ffffff, 0 0 60px #ffffff;
+      transform: scale(1.05);
+    }
+
+    @keyframes buttonPulse {
+      0%   { transform: scale(1); }
+      50%  { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+
+    @media (max-width: 480px) {
+      .panel {
+        padding: 30px;
+      }
+      h1 {
+        font-size: 24px;
+      }
+      .menu-button {
+        font-size: 14px;
+        padding: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Flash layer -->
+  <div class="flash"></div>
+  <div class="flash"></div>
+  <div class="flash"></div>
+
+  <div class="panel">
+    <img src="https://files.catbox.moe/bkkagy.jpg" alt="Foto JB" class="profile-img">
+    <h1>JB</h1>
+    <p class="description">
+      Selamat datang di Web RAFIQ STORE. Halo perkenalkan nama saya Rafiq Store, 
+      Di sini Saya menjual akun ff atau Free Fire Dengan harga murah dan Spek bagus, 
+      kami juga jual jasa mc atau rekber dan jp atau jasapost akun dan cari akun. 
+      Kalau kalian mau beli akun bisa ke saya saja Karna banyak orang yang sudah kenal dengan saya. 
+      Kalau anda ingin membeli akun atau ingin membeli jasa mc atau pun JP bisa ke Nomor di bawah. 
+      Kalian ragu dengan saya? Cek channel saya, di situ banyak testimoni dan Stock akun saya!
+    </p>
+    <a class="menu-button" href="https://wa.me/6283177422246" target="_blank">👤 Hubungi RAFIQ STORE</a>
+    <a class="menu-button" href="https://chat.whatsapp.com/INVITELINKKAMU" target="_blank">📢 Channel</a>
+  </div>
+</body>
+</html>
